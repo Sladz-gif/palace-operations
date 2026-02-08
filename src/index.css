@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 12%;
+
+    --primary: 0 72% 48%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 20%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 42%;
+
+    --accent: 0 70% 95%;
+    --accent-foreground: 0 0% 15%;
+
+    --destructive: 0 40% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 0 72% 48%;
+
+    --radius: 0.375rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 20%;
+    --sidebar-primary: 0 72% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 70% 95%;
+    --sidebar-accent-foreground: 0 0% 12%;
+    --sidebar-border: 0 0% 90%;
+    --sidebar-ring: 0 72% 48%;
+
+    /* Custom tokens */
+    --surface: 0 0% 98%;
+    --surface-foreground: 0 0% 15%;
+    --success: 150 20% 45%;
+    --success-foreground: 100 6% 98%;
+    --warning: 40 30% 50%;
+    --warning-foreground: 40 40% 12%;
+    --info: 200 15% 48%;
+    --info-foreground: 200 20% 98%;
+    --table-header: 0 0% 97%;
+    --table-row-hover: 0 0% 98%;
+    --badge-active: 0 70% 95%;
+    --badge-active-foreground: 0 70% 30%;
+    --badge-inactive: 0 0% 94%;
+    --badge-inactive-foreground: 0 0% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-medium tracking-tight;
+    color: hsl(var(--foreground));
+  }
+}
