@@ -26,7 +26,9 @@ const moduleConfig: Record<string, { label: string; icon: React.ElementType; pat
   records: { label: "Record Explorer", icon: FileSearch, path: "/records", group: "System" },
 };
 
-const AppSidebar = () => {
+type Props = { inline?: boolean };
+
+const AppSidebar = ({ inline = true }: Props) => {
   const { role, setRole } = useRole();
   const location = useLocation();
 
@@ -42,8 +44,12 @@ const AppSidebar = () => {
     groups[g].push(mod);
   });
 
+  const containerClass = inline
+    ? "hidden md:flex h-screen w-56 shrink-0 flex-col border-r border-sidebar-border bg-sidebar"
+    : "flex h-full w-56 flex-col border-r border-sidebar-border bg-sidebar";
+
   return (
-    <aside className="flex h-screen w-56 shrink-0 flex-col border-r border-sidebar-border bg-sidebar">
+    <aside className={containerClass}>
       <div className="flex items-center gap-2 border-b border-sidebar-border px-4 py-3">
         <div className="h-2 w-2 rounded-full bg-primary" />
         <span className="text-xs font-medium text-sidebar-foreground">{ROLE_LABELS[role]}</span>

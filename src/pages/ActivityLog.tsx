@@ -10,8 +10,8 @@ const ActivityLog = () => {
       </div>
       <p className="mb-5 text-sm text-muted-foreground">System-wide record of all actions — permanent institutional log</p>
 
-      <div className="overflow-hidden rounded-md border border-border">
-        <table className="w-full text-sm">
+      <div className="overflow-x-auto rounded-md border border-border">
+        <table className="min-w-[760px] w-full text-sm">
           <thead>
             <tr className="bg-table-header text-left">
               <th className="px-3 py-2 text-xs font-medium text-muted-foreground">ID</th>

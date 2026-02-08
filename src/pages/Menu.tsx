@@ -25,8 +25,8 @@ const Menu = () => {
         {categories.map((cat) => (
           <div key={cat}>
             <h2 className="mb-2 text-sm font-medium text-foreground">{cat}</h2>
-            <div className="overflow-hidden rounded-md border border-border">
-              <table className="w-full text-sm">
+            <div className="overflow-x-auto rounded-md border border-border">
+              <table className="min-w-[520px] w-full text-sm">
                 <thead>
                   <tr className="bg-table-header text-left">
                     <th className="px-3 py-2 text-xs font-medium text-muted-foreground">Item</th>

@@ -9,7 +9,7 @@ const AppLayout = () => {
       <div className="flex flex-1 overflow-hidden">
         <AppSidebar />
         <main className="flex-1 overflow-auto">
-          <div className="px-6 py-5">
+          <div className="px-4 py-4 sm:px-6 sm:py-5">
             <Outlet />
           </div>
         </main>

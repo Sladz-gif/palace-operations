@@ -18,7 +18,7 @@ const RecordExplorer = () => {
               <span className="inline-block rounded bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">{order.status}</span>
             </div>
 
-            <div className="grid grid-cols-4 gap-x-4 gap-y-1.5 text-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-1.5 text-xs">
               <div><span className="text-muted-foreground">Record ID:</span> <span className="font-mono">{order.audit.recordId}</span></div>
               <div><span className="text-muted-foreground">Date:</span> {order.audit.date}</div>
               <div><span className="text-muted-foreground">Time:</span> {order.audit.time}</div>

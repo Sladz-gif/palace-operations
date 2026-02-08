@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
-import { Search } from "lucide-react";
+import { Search, Menu } from "lucide-react";
 import { useRole, ROLE_LABELS } from "@/context/RoleContext";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import AppSidebar from "@/components/AppSidebar";
 
 const GlobalHeader = () => {
   const { role } = useRole();
@@ -14,19 +16,31 @@ const GlobalHeader = () => {
   if (!role) return null;
 
   return (
-    <header className="flex h-10 shrink-0 items-center justify-between border-b border-border bg-card px-4">
+    <header className="flex h-10 shrink-0 items-center justify-between border-b border-border bg-card px-2 sm:px-4">
       <div className="flex items-center gap-3">
+        <div className="md:hidden">
+          <Sheet>
+            <SheetTrigger asChild>
+              <button className="inline-flex items-center justify-center rounded-md p-1 text-muted-foreground hover:text-foreground">
+                <Menu className="h-4 w-4" />
+              </button>
+            </SheetTrigger>
+            <SheetContent side="left" className="p-0">
+              <AppSidebar inline={false} />
+            </SheetContent>
+          </Sheet>
+        </div>
         <span className="text-xs font-medium text-foreground">Palace Operations</span>
         <span className="text-[10px] text-muted-foreground">v1.0</span>
       </div>
 
       <div className="flex items-center gap-4">
-        <div className="flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1">
+        <div className="hidden items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 sm:flex">
           <Search className="h-3 w-3 text-muted-foreground" />
           <input
             type="text"
             placeholder="Search records..."
-            className="w-40 bg-transparent text-xs text-foreground outline-none placeholder:text-muted-foreground"
+            className="w-32 sm:w-40 bg-transparent text-xs text-foreground outline-none placeholder:text-muted-foreground"
           />
         </div>
 

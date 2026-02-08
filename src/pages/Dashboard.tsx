@@ -38,13 +38,13 @@ const Dashboard = () => {
 
       {role === "manager" && (
         <>
-          <div className="grid grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
             <StatCard label="Revenue Today" value={formatCurrency(dashboardStats.manager.revenue)} />
             <StatCard label="Orders Today" value={dashboardStats.manager.ordersToday} />
             <StatCard label="Avg Order Value" value={formatCurrency(dashboardStats.manager.avgOrderValue)} />
             <StatCard label="Staff On Duty" value={dashboardStats.manager.staffOnDuty} />
           </div>
-          <div className="mt-3 grid grid-cols-3 gap-3">
+          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
             <StatCard label="Tables Occupied" value={`${dashboardStats.manager.tablesOccupied} / ${dashboardStats.manager.totalTables}`} />
             <StatCard label="Pending Orders" value={dashboardStats.manager.pendingOrders} />
             <StatCard label="Avg Order Value" value={formatCurrency(dashboardStats.manager.avgOrderValue)} sub="Last 24 hours" />
@@ -53,7 +53,7 @@ const Dashboard = () => {
       )}
 
       {role === "chef" && (
-        <div className="grid grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           <StatCard label="Queue Length" value={dashboardStats.chef.queueLength} />
           <StatCard label="Avg Prep Time" value={dashboardStats.chef.avgPrepTime} />
           <StatCard label="Rush Orders" value={dashboardStats.chef.rushOrders} />
@@ -62,7 +62,7 @@ const Dashboard = () => {
       )}
 
       {role === "waiter" && (
-        <div className="grid grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           <StatCard label="My Tables" value={dashboardStats.waiter.myTables} />
           <StatCard label="Active Orders" value={dashboardStats.waiter.activeOrders} />
           <StatCard label="Pending" value={dashboardStats.waiter.pendingOrders} />
@@ -71,7 +71,7 @@ const Dashboard = () => {
       )}
 
       {role === "cashier" && (
-        <div className="grid grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           <StatCard label="Transactions" value={dashboardStats.cashier.transactionsToday} />
           <StatCard label="Total Revenue" value={formatCurrency(dashboardStats.cashier.totalRevenue)} />
           <StatCard label="Pending Payments" value={dashboardStats.cashier.pendingPayments} />
@@ -81,8 +81,8 @@ const Dashboard = () => {
 
       <div className="mt-6">
         <h2 className="mb-3 text-sm font-medium text-foreground">Recent Orders</h2>
-        <div className="overflow-hidden rounded-md border border-border">
-          <table className="w-full text-sm">
+        <div className="overflow-x-auto rounded-md border border-border">
+          <table className="min-w-[680px] w-full text-sm">
             <thead>
               <tr className="bg-table-header text-left">
                 <th className="px-3 py-2 text-xs font-medium text-muted-foreground">Order</th>

@@ -129,8 +129,8 @@ const Staff = () => {
         </Dialog>
       </div>
 
-      <div className="mt-5 overflow-hidden rounded-md border border-border">
-        <table className="w-full text-sm">
+      <div className="mt-5 overflow-x-auto rounded-md border border-border">
+        <table className="min-w-[560px] w-full text-sm">
           <thead>
             <tr className="bg-table-header text-left">
               <th className="px-3 py-2 text-xs font-medium text-muted-foreground">Name</th>
